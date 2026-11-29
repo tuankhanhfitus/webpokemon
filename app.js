@@ -1818,21 +1818,15 @@ function formatTeamToShowdown(team, mode = "ranked") {
       lines.push(`Level: 50`);
 
       if (mode === "ranked") {
-        const evParts = STAT_KEYS.filter((k) => (mon.sp[k] || 0) > 0).map(
-          (k) => `${spToEvEquivalent(mon.sp[k])} ${STAT_LABELS[k]}`
-        );
-        if (evParts.length > 0) {
-          // Champions permits 66 SP, which sometimes maps to 512/516 classic EVs.
-          // A Showdown EV line above 510 is invalid. Export exact Champions
-          // SPs in that case so importing back never corrupts the team.
-          const evBudget = STAT_KEYS.reduce((sum, k) => sum + spToEvEquivalent(mon.sp[k] || 0), 0);
-          if (evBudget <= 510) lines.push(`EVs: ${evParts.join(" / ")}`);
-          else {
-            const spParts = STAT_KEYS.filter(k => (mon.sp[k] || 0) > 0)
-              .map(k => `${mon.sp[k]} ${STAT_LABELS[k]}`);
-            lines.push(`SPs: ${spParts.join(" / ")}`);
-          }
-        }
+        // Pokémon Champions team paste format: the user-facing "EVs" label
+        // represents Champions STAT POINTS (0–32 per stat, 66 total).
+        // Never multiply SP into traditional Showdown EV here: e.g.
+        // 2 HP / 32 SpA / 32 Spe must export exactly those same numbers.
+        // Standard 0–252 EVs are still accepted on import (below).
+        const championsParts = STAT_KEYS
+          .filter(k => (Number(mon.sp?.[k]) || 0) > 0)
+          .map(k => `${mon.sp[k]} ${STAT_LABELS[k]}`);
+        if (championsParts.length) lines.push(`EVs: ${championsParts.join(" / ")}`);
       }
 
       if (mon.nature) {
@@ -1950,19 +1944,21 @@ function extractVisibleAllocation(lines, report = null, label = "Pokémon") {
     const ev = line.match(/^EVs?\s*:\s*(.+)$/i);
     const sp = line.match(/^(?:SPs?|Stat\s*Points?)\s*:\s*(.+)$/i);
     if (!ev && !sp) continue;
-    // Some Pokémon Champions team sheets label STAT POINTS as "EVs" even though
-    // they use the Champions 0–32 / 66-point scale rather than standard 0–252 EVs.
-    // A near-full legal Champions distribution is strong evidence of this format.
-    // Conventional Showdown EVs (e.g. 252 Atk / 4 SpD / 252 Spe) are unaffected.
+    // In the Pokémon Champions paste format, "EVs: 2 HP / 32 SpA / 32 Spe"
+    // means SP, NOT classic Showdown EVs. Treat an EVs line as Champions SP
+    // whenever every supplied value <= 32 and their sum <= 66, including
+    // incomplete allocations (not only sets using 64–66 points).
+    // A conventional Showdown EVs line containing e.g. 252 stays in EV scale.
+    // To remove ambiguity for very small classic-EV spreads, use SPs:
+    // explicitly for Champions, or a classic-EV spread with values > 32.
     let scale = sp ? "sp" : "ev";
     if (ev) {
       const championsCandidate = parseScannedStatParts(ev[1], "sp");
       const candidate = championsCandidate.allocation;
-      const candidateTotal = candidate
-        ? STAT_KEYS.reduce((total, stat) => total + candidate[stat], 0)
-        : 0;
-      if (candidate && championsCandidate.issues.length === 0 &&
-          candidateTotal >= 64 && candidateTotal <= 66) {
+      // If all fields fit 0–32 but the total exceeds 66, keep the Champions
+      // interpretation so the validation below reports an error rather than
+      // silently treating an invalid SP build as classic EVs.
+      if (candidate && championsCandidate.issues.length === 0) {
         scale = "sp";
         if (report) report.inferredSp = (report.inferredSp || 0) + 1;
       }
@@ -2135,7 +2131,7 @@ function openExportModal(mode = "ranked") {
     : "Xuất Team Showdown (Đấu Rank)";
   subtitle.textContent = mode === "ots"
     ? "Giữ nguyên Nature, Ability, Item, Moves — chỉ ẩn chỉ số EVs / SP"
-    : "Đầy đủ toàn bộ thông tin SP / EVs và Nature để luyện tập";
+    : "Đúng định dạng Champions: EVs ghi SP 0–32/chỉ số, tổng 66 · kèm Nature và Moves";
   btn.textContent = "Sao chép vào Clipboard";
 
   updateExportModalTabStyles(mode);
@@ -2153,7 +2149,7 @@ function switchExportModalMode(mode) {
     : "Xuất Team Showdown (Đấu Rank)";
   subtitle.textContent = mode === "ots"
     ? "Giữ nguyên Nature, Ability, Item, Moves — chỉ ẩn chỉ số EVs / SP"
-    : "Đầy đủ toàn bộ thông tin SP / EVs và Nature để luyện tập";
+    : "Đúng định dạng Champions: EVs ghi SP 0–32/chỉ số, tổng 66 · kèm Nature và Moves";
   document.getElementById("modal-paste-textarea").value = formatTeamToShowdown(getCurrentTeam(), mode);
 }
 
@@ -2175,7 +2171,7 @@ function openImportModal() {
   modalMode = "import";
   const modal = document.getElementById("paste-modal");
   document.getElementById("modal-title").textContent = "Nhập Đội Hình Từ Showdown Paste";
-  document.getElementById("modal-subtitle").textContent = "Dán 1–6 Pokémon. EVs dạng Champions (66 điểm) giữ nguyên SP; EVs 252/4/252 được quy đổi. Sau khi nhập, nhấn Lưu.";
+  document.getElementById("modal-subtitle").textContent = "Dán 1–6 Pokémon như mẫu: Pokémon @ Item, Ability, Level, EVs, Nature, 4 Moves. EVs 0–32 được hiểu là SP Champions; EVs 252 được quy đổi. Sau đó nhấn Lưu.";
   document.getElementById("modal-export-tabs").classList.add("hidden");
   document.getElementById("modal-action-btn").textContent = "Nạp vào Đội Hình";
   const input = document.getElementById("modal-paste-textarea");
