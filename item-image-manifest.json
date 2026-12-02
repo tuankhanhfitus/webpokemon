@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/KevinToodlepoot/pokemon-champions-sprites",
-  "item_count": 85,
-  "mega_stones": 81,
+  "item_count": 93,
+  "mega_stones": 85,
   "items": [
     {
       "name": "Air Balloon",
@@ -832,6 +832,68 @@
       "name": "Victreebelite",
       "primary": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/items/victreebelite.png",
       "offline_fallback": "assets/item-icons-fallback/victreebelite.svg"
+    },
+    {
+      "name": "Choice Band",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0220.webp",
+      "offline_fallback": "assets/item-icons-fallback/choice-band.svg"
+    },
+    {
+      "name": "Choice Specs",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0297.webp",
+      "offline_fallback": "assets/item-icons-fallback/choice-specs.svg"
+    },
+    {
+      "name": "Flame Orb",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0273.webp",
+      "offline_fallback": "assets/item-icons-fallback/flame-orb.svg"
+    },
+    {
+      "name": "Toxic Orb",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0272.webp",
+      "offline_fallback": "assets/item-icons-fallback/toxic-orb.svg"
+    },
+    {
+      "name": "Weakness Policy",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0639.webp",
+      "offline_fallback": "assets/item-icons-fallback/weakness-policy.svg"
+    },
+    {
+      "name": "Assault Vest",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0640.webp",
+      "offline_fallback": "assets/item-icons-fallback/assault-vest.svg"
+    },
+    {
+      "name": "Adrenaline Orb",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0846.webp",
+      "offline_fallback": "assets/item-icons-fallback/adrenaline-orb.svg"
+    },
+    {
+      "name": "Mirror Herb",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_1883.webp",
+      "offline_fallback": "assets/item-icons-fallback/mirror-herb.svg"
+    },
+    {
+      "name": "Latiasite",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_0684.webp",
+      "offline_fallback": "assets/item-icons-fallback/latiasite.svg"
+    },
+    {
+      "name": "Latiosite",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_0685.webp",
+      "offline_fallback": "assets/item-icons-fallback/latiosite.svg"
+    },
+    {
+      "name": "Heatranite",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_2567.webp",
+      "offline_fallback": "assets/item-icons-fallback/heatranite.svg"
+    },
+    {
+      "name": "Tatsugirinite",
+      "primary": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_2649.webp",
+      "offline_fallback": "assets/item-icons-fallback/tatsugirinite.svg"
     }
-  ]
+  ],
+  "regulation": "M-D",
+  "md_image_source": "https://www.pokemon-zone.com/champions/items/"
 }

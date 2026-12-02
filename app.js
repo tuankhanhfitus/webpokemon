@@ -93,6 +93,21 @@ function toggleAppTheme() {
 const ITEM_IMAGE_REPO = "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/items/";
 const ITEM_IMAGE_POKEAPI = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/";
 const ITEM_IMAGE_POKEMONDB = "https://img.pokemondb.net/sprites/items/";
+const ITEM_IMAGE_MD = Object.freeze({
+  "Choice Band": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0220.webp",
+  "Choice Specs": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0297.webp",
+  "Flame Orb": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0273.webp",
+  "Toxic Orb": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0272.webp",
+  "Weakness Policy": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0639.webp",
+  "Assault Vest": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0640.webp",
+  "Adrenaline Orb": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_0846.webp",
+  "Mirror Herb": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_01_1883.webp",
+  "Latiasite": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_0684.webp",
+  "Latiosite": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_0685.webp",
+  "Heatranite": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_2567.webp",
+  "Tatsugirinite": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/ui_ItemIcon_02_2649.webp"
+});
+const ITEM_IMAGE_SHOWDOWN = "https://play.pokemonshowdown.com/sprites/itemicons/";
 const ITEM_IMAGE_RESOLVED = new Map();
 const ITEM_IMAGE_ALIASES = Object.freeze({
   "King's Rock": "kings-rock"
@@ -115,7 +130,7 @@ function getItemIconCandidates(item) {
   if (!item || item === "None") return ["assets/no-item.svg"];
   const slug = getItemImageSlug(item);
   const isMega = REG_MC_MEGA_STONES.includes(item);
-  const urls = [ITEM_IMAGE_REPO + slug + ".png"];
+  const urls = [ITEM_IMAGE_MD[item], ITEM_IMAGE_REPO + slug + ".png"].filter(Boolean);
   // A small number of older sprite collections use alternate item IDs.
   const alias = ITEM_IMAGE_ALTERNATIVE_SLUGS[item];
   if (alias && alias !== slug) urls.push(ITEM_IMAGE_REPO + alias + ".png");
@@ -124,6 +139,7 @@ function getItemIconCandidates(item) {
     if (alias && alias !== slug) urls.push(ITEM_IMAGE_POKEAPI + slug + ".png");
     urls.push(ITEM_IMAGE_POKEMONDB + slug + ".png");
   }
+  if (!isMega) urls.push(ITEM_IMAGE_SHOWDOWN + slug + ".png");
   // Guaranteed on-site, per-item local illustration if external sources fail.
   // These SVGs are labelled illustrations, not official artwork.
   urls.push(`assets/item-icons-fallback/${slug}.svg`);
@@ -155,7 +171,7 @@ function makeItemIcon(item, sizeClass = "") {
       img.src = candidates[currentIndex];
     } else {
       img.onerror = null;
-      img.src = itemIconFallback(item);
+      img.src = "assets/item-placeholder.svg";
     }
   };
   img.onload = () => {
