@@ -431,7 +431,7 @@ function mcMetaRefreshNotes() {
   if (!el) return;
   el.textContent = mcMetaEntries.size
     ? `Meta online: ${mcMetaMatchedCount} Pokémon/dạng · chọn lại hoặc bấm ↻ để áp dụng`
-    : "Reg M-D mới mở: build gợi ý (chưa có thống kê M-D đủ tin cậy)";
+    : "Build gợi ý (chưa có thống kê M-D đủ tin cậy)";
   el.title = mcMetaEntries.size
     ? "Dữ liệu trận đấu Pokémon Showdown. Không phải số liệu thi đấu trong game."
     : "Dữ liệu dự phòng dùng khi thiếu kết nối đến nguồn thống kê.";
@@ -1043,7 +1043,6 @@ function renderPokemonPickerGrid() {
             ${buildSpriteImgHtml(item, "w-14 h-14", "group-hover:scale-110 transition-transform")}
           </div>
           ${POKEDEX_MC[item.species]?.outOfRegMC && POKEDEX_MC[item.species]?.regulationAdded !== 'M-D' ? '<span class="text-[9px] text-amber-400">Ngoài M-D · tham khảo</span>' : ''}
-          ${POKEDEX_MC[item.species]?.regulationAdded === 'M-D' ? '<span class="text-[9px] text-sky-300">M-D mới</span>' : ''}
           <div class="text-xs font-bold text-slate-100 group-hover:text-white truncate w-full" title="${escapeHtml(item.displayName)}">
             ${escapeHtml(item.displayName)}
           </div>
