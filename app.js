@@ -696,94 +696,30 @@ document.addEventListener("DOMContentLoaded", () => {
 // 8+ broken-image retries and visual blinking on every render.
 const VERIFIED_CHAMPIONS_SPRITES = Object.freeze({
   "raichu-megax": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/sprites/raichu-mega-x.png",
-  "raichu-megay": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/sprites/raichu-mega-y.png",
-  "cobalion": "assets/regmd-sprites/cobalion.png",
-  "cryogonal": "assets/regmd-sprites/cryogonal.png",
-  "dondozo": "assets/regmd-sprites/dondozo.png",
-  "flamigo": "assets/regmd-sprites/flamigo.png",
-  "flygon": "assets/regmd-sprites/flygon.png",
-  "grafaiai": "assets/regmd-sprites/grafaiai.png",
-  "greninja-battle-bond": "assets/regmd-sprites/greninja-battle-bond.png",
-  "grumpig": "assets/regmd-sprites/grumpig.png",
-  "heatran-mega": "assets/regmd-sprites/heatran-mega.png",
-  "heatran": "assets/regmd-sprites/heatran.png",
-  "kecleon": "assets/regmd-sprites/kecleon.png",
-  "latias-mega": "assets/regmd-sprites/latias-mega.png",
-  "latias": "assets/regmd-sprites/latias.png",
-  "latios-mega": "assets/regmd-sprites/latios-mega.png",
-  "latios": "assets/regmd-sprites/latios.png",
-  "porygon-z": "assets/regmd-sprites/porygon-z.png",
-  "regice": "assets/regmd-sprites/regice.png",
-  "regidrago": "assets/regmd-sprites/regidrago.png",
-  "regieleki": "assets/regmd-sprites/regieleki.png",
-  "regigigas": "assets/regmd-sprites/regigigas.png",
-  "regirock": "assets/regmd-sprites/regirock.png",
-  "registeel": "assets/regmd-sprites/registeel.png",
-  "seviper": "assets/regmd-sprites/seviper.png",
-  "tatsugiri-droopy-mega": "assets/regmd-sprites/tatsugiri-droopy-mega.png",
-  "tatsugiri-droopy": "assets/regmd-sprites/tatsugiri-droopy.png",
-  "tatsugiri-mega": "assets/regmd-sprites/tatsugiri-mega.png",
-  "tatsugiri-stretchy-mega": "assets/regmd-sprites/tatsugiri-stretchy-mega.png",
-  "tatsugiri-stretchy": "assets/regmd-sprites/tatsugiri-stretchy.png",
-  "tatsugiri": "assets/regmd-sprites/tatsugiri.png",
-  "terrakion": "assets/regmd-sprites/terrakion.png",
-  "virizion": "assets/regmd-sprites/virizion.png",
-  "zangoose": "assets/regmd-sprites/zangoose.png"
-});
-
-// Regulation M-D: prefer large transparent official artwork over the old 128px
-// sprites. A local sprite is always the last fallback, including on offline PCs.
-// IDs are Pokédex IDs, except the two established Mega-form IDs (10062/10063).
-// Form-specific sprites are never substituted with their base form artwork.
-const REG_MD_ARTWORK_IDS = Object.freeze({
-  "cobalion": 638, "cryogonal": 615, "dondozo": 977,
-  "flamigo": 973, "flygon": 330, "grafaiai": 945,
-  "grumpig": 326, "heatran": 485, "kecleon": 352,
-  "latias": 380, "latias-mega": 10062,
-  "latios": 381, "latios-mega": 10063,
-  "porygon-z": 474, "regice": 378, "regidrago": 895,
-  "regieleki": 894, "regigigas": 486, "regirock": 377,
-  "registeel": 379, "seviper": 336, "tatsugiri": 978,
-  "terrakion": 639, "virizion": 640, "zangoose": 335
-});
-const REG_MD_FORM_ARTWORK = Object.freeze({
-  "tatsugiri-droopy": "https://play.pokemonshowdown.com/sprites/home/tatsugiri-droopy.png",
-  "tatsugiri-stretchy": "https://play.pokemonshowdown.com/sprites/home/tatsugiri-stretchy.png",
-  "greninja-battle-bond": "https://play.pokemonshowdown.com/sprites/home/greninja-bond.png"
-});
-const REG_MD_ARTWORK_URLS = Object.freeze({
-  ...Object.fromEntries(Object.entries(REG_MD_ARTWORK_IDS).map(([slug, id]) => [
-    slug, `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
-  ])),
-  ...REG_MD_FORM_ARTWORK
+  "raichu-megay": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/sprites/raichu-mega-y.png"
 });
 
 // Sprite fallback: several verified image libraries before a neutral placeholder.
 // Do not silently replace Mega or patterned forms with the artwork of a DIFFERENT form.
+const SHOWDOWN_SPRITE_ALIASES = Object.freeze({
+  "greninja-battle-bond": "greninja-bond",
+  "tatsugiri-mega": "tatsugiri-curlymega",
+  "tatsugiri-droopy-mega": "tatsugiri-droopymega",
+  "tatsugiri-stretchy-mega": "tatsugiri-stretchymega"
+});
 function getSpriteUrl(spriteSlug) {
-  if (REG_MD_ARTWORK_URLS[spriteSlug]) return REG_MD_ARTWORK_URLS[spriteSlug];
   if (VERIFIED_CHAMPIONS_SPRITES[spriteSlug]) return VERIFIED_CHAMPIONS_SPRITES[spriteSlug];
+  spriteSlug = SHOWDOWN_SPRITE_ALIASES[spriteSlug] || spriteSlug;
   const folder = /-megaz$/.test(spriteSlug) ? "gen5" : "dex";
   return `https://play.pokemonshowdown.com/sprites/${folder}/${spriteSlug}.png`;
 }
 function buildSpriteCandidates(primarySlug) {
-  if (REG_MD_ARTWORK_URLS[primarySlug]) {
-    const localFallback = VERIFIED_CHAMPIONS_SPRITES[primarySlug];
-    // If the official-artwork host fails, use Pokémon HOME's art, then the
-    // bundled local PNG. Preserve each species and form on every fallback.
-    const alias = { "greninja-battle-bond": "greninja-bond" }[primarySlug] || primarySlug;
-    return [...new Set([
-      REG_MD_ARTWORK_URLS[primarySlug],
-      `https://play.pokemonshowdown.com/sprites/home/${alias}.png`,
-      localFallback
-    ].filter(Boolean))];
-  }
-  // Mega Raichu and the new Heatran / Tatsugiri Mega images use exact known
-  // assets. Do not show artwork from the wrong form when no HD file exists.
+  // These exact Mega Raichu images have been verified. Never retry the known
+  // missing Showdown aliases (or fall back to ordinary Raichu artwork).
   if (VERIFIED_CHAMPIONS_SPRITES[primarySlug]) {
     return [VERIFIED_CHAMPIONS_SPRITES[primarySlug]];
   }
-  const slugs = [primarySlug];
+  const slugs = [...new Set([SHOWDOWN_SPRITE_ALIASES[primarySlug] || primarySlug, primarySlug])];
   // Different sprite hosts use -mega-z/-megaz and -mega-x/-megax.
   if (primarySlug.endsWith('-mega-z')) slugs.push(primarySlug.replace(/-mega-z$/, '-megaz'));
   if (primarySlug.endsWith('-megaz')) slugs.push(primarySlug.replace(/-megaz$/, '-mega-z'));
@@ -816,7 +752,7 @@ function buildSpriteCandidates(primarySlug) {
       candidates.push(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${mon.dex}.png`);
     }
   }
-  return [...new Set(candidates)];
+  return [...new Set([getSpriteUrl(primarySlug), ...candidates])];
 }
 
 function handleSpriteError(imgEl, primarySlug, fallbackSlug, baseSlug) {
@@ -1079,7 +1015,7 @@ function renderPokemonPickerGrid() {
                 : ""
           }
           <div class="w-16 h-16 flex items-center justify-center mb-1">
-            ${buildSpriteImgHtml(item, "w-16 h-16", "group-hover:scale-105 transition-transform")}
+            ${buildSpriteImgHtml(item, "w-14 h-14", "group-hover:scale-110 transition-transform")}
           </div>
           ${POKEDEX_MC[item.species]?.outOfRegMC && POKEDEX_MC[item.species]?.regulationAdded !== 'M-D' ? '<span class="text-[9px] text-amber-400">Ngoài M-D · tham khảo</span>' : ''}
           <div class="text-xs font-bold text-slate-100 group-hover:text-white truncate w-full" title="${escapeHtml(item.displayName)}">
@@ -3713,7 +3649,7 @@ function renderSpeedComparisonCards() {
             <button type="button" onclick="openPokemonPicker({ mode: 'speed', slotIdx: ${slotIdx} })"
               title="Nhấn để đổi Pokémon khác"
               class="w-20 h-20 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-sky-400 flex items-center justify-center shadow-inner transition group">
-              ${buildSpriteImgHtml(form, "w-[72px] h-[72px]", "group-hover:scale-105 transition")}
+              ${buildSpriteImgHtml(form, "w-16 h-16", "group-hover:scale-105 transition")}
             </button>
 
             <div class="flex items-center justify-center gap-1.5">
