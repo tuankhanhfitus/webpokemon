@@ -731,16 +731,55 @@ const VERIFIED_CHAMPIONS_SPRITES = Object.freeze({
   "zangoose": "assets/regmd-sprites/zangoose.png"
 });
 
+// Regulation M-D: prefer large transparent official artwork over the old 128px
+// sprites. A local sprite is always the last fallback, including on offline PCs.
+// IDs are Pokédex IDs, except the two established Mega-form IDs (10062/10063).
+// Form-specific sprites are never substituted with their base form artwork.
+const REG_MD_ARTWORK_IDS = Object.freeze({
+  "cobalion": 638, "cryogonal": 615, "dondozo": 977,
+  "flamigo": 973, "flygon": 330, "grafaiai": 945,
+  "grumpig": 326, "heatran": 485, "kecleon": 352,
+  "latias": 380, "latias-mega": 10062,
+  "latios": 381, "latios-mega": 10063,
+  "porygon-z": 474, "regice": 378, "regidrago": 895,
+  "regieleki": 894, "regigigas": 486, "regirock": 377,
+  "registeel": 379, "seviper": 336, "tatsugiri": 978,
+  "terrakion": 639, "virizion": 640, "zangoose": 335
+});
+const REG_MD_FORM_ARTWORK = Object.freeze({
+  "tatsugiri-droopy": "https://play.pokemonshowdown.com/sprites/home/tatsugiri-droopy.png",
+  "tatsugiri-stretchy": "https://play.pokemonshowdown.com/sprites/home/tatsugiri-stretchy.png",
+  "greninja-battle-bond": "https://play.pokemonshowdown.com/sprites/home/greninja-bond.png"
+});
+const REG_MD_ARTWORK_URLS = Object.freeze({
+  ...Object.fromEntries(Object.entries(REG_MD_ARTWORK_IDS).map(([slug, id]) => [
+    slug, `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
+  ])),
+  ...REG_MD_FORM_ARTWORK
+});
+
 // Sprite fallback: several verified image libraries before a neutral placeholder.
 // Do not silently replace Mega or patterned forms with the artwork of a DIFFERENT form.
 function getSpriteUrl(spriteSlug) {
+  if (REG_MD_ARTWORK_URLS[spriteSlug]) return REG_MD_ARTWORK_URLS[spriteSlug];
   if (VERIFIED_CHAMPIONS_SPRITES[spriteSlug]) return VERIFIED_CHAMPIONS_SPRITES[spriteSlug];
   const folder = /-megaz$/.test(spriteSlug) ? "gen5" : "dex";
   return `https://play.pokemonshowdown.com/sprites/${folder}/${spriteSlug}.png`;
 }
 function buildSpriteCandidates(primarySlug) {
-  // These exact Mega Raichu images have been verified. Never retry the known
-  // missing Showdown aliases (or fall back to ordinary Raichu artwork).
+  if (REG_MD_ARTWORK_URLS[primarySlug]) {
+    const localFallback = VERIFIED_CHAMPIONS_SPRITES[primarySlug];
+    // If the official-artwork host fails, use Pokémon HOME's art, then the
+    // bundled local PNG. Preserve each species and form on every fallback.
+    const alias = { "greninja-battle-bond": "greninja-bond" }[primarySlug] || primarySlug;
+    return [...new Set([
+      REG_MD_ARTWORK_URLS[primarySlug],
+      `https://play.pokemonshowdown.com/sprites/home/${alias}.png`,
+      localFallback
+    ].filter(Boolean))];
+  }
+  // Mega Raichu and the new Heatran / Tatsugiri Mega images use exact known
+  // assets. Do not show artwork from the wrong form when no HD file exists.
   if (VERIFIED_CHAMPIONS_SPRITES[primarySlug]) {
     return [VERIFIED_CHAMPIONS_SPRITES[primarySlug]];
   }
@@ -1040,7 +1079,7 @@ function renderPokemonPickerGrid() {
                 : ""
           }
           <div class="w-16 h-16 flex items-center justify-center mb-1">
-            ${buildSpriteImgHtml(item, "w-14 h-14", "group-hover:scale-110 transition-transform")}
+            ${buildSpriteImgHtml(item, "w-16 h-16", "group-hover:scale-105 transition-transform")}
           </div>
           ${POKEDEX_MC[item.species]?.outOfRegMC && POKEDEX_MC[item.species]?.regulationAdded !== 'M-D' ? '<span class="text-[9px] text-amber-400">Ngoài M-D · tham khảo</span>' : ''}
           <div class="text-xs font-bold text-slate-100 group-hover:text-white truncate w-full" title="${escapeHtml(item.displayName)}">
@@ -3674,7 +3713,7 @@ function renderSpeedComparisonCards() {
             <button type="button" onclick="openPokemonPicker({ mode: 'speed', slotIdx: ${slotIdx} })"
               title="Nhấn để đổi Pokémon khác"
               class="w-20 h-20 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-sky-400 flex items-center justify-center shadow-inner transition group">
-              ${buildSpriteImgHtml(form, "w-16 h-16", "group-hover:scale-105 transition")}
+              ${buildSpriteImgHtml(form, "w-[72px] h-[72px]", "group-hover:scale-105 transition")}
             </button>
 
             <div class="flex items-center justify-center gap-1.5">
