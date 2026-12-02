@@ -1,5 +1,5 @@
 // ============================================================================
-// VGC TACTICS STUDIO — CORE ENGINE (CHAMPIONS REGULATION M-C)
+// VGC TACTICS STUDIO — CORE ENGINE (CHAMPIONS REGULATION M-D)
 // ============================================================================
 
 const STORAGE_KEY_TEAMS = "vgc_mc_teams_v2";
@@ -238,7 +238,7 @@ function openItemImagePicker(select) {
   dialog.className = "item-picker-dialog";
   dialog.setAttribute("role", "dialog");
   dialog.setAttribute("aria-label", "Chọn vật phẩm");
-  dialog.innerHTML = '<div class="item-picker-dialog-header"><strong>Vật phẩm · Regulation M-C</strong><button type="button" class="item-picker-close" aria-label="Đóng danh sách">✕</button></div><input type="search" class="item-picker-search" placeholder="Tìm vật phẩm hoặc Mega Stone..." aria-label="Tìm vật phẩm" autocomplete="off"/><div class="item-picker-options" role="listbox" aria-label="Danh sách vật phẩm"></div>';
+  dialog.innerHTML = '<div class="item-picker-dialog-header"><strong>Vật phẩm · Regulation M-D</strong><button type="button" class="item-picker-close" aria-label="Đóng danh sách">✕</button></div><input type="search" class="item-picker-search" placeholder="Tìm vật phẩm hoặc Mega Stone..." aria-label="Tìm vật phẩm" autocomplete="off"/><div class="item-picker-options" role="listbox" aria-label="Danh sách vật phẩm"></div>';
   document.body.appendChild(dialog);
   activeItemPicker = { select, trigger, dialog };
   trigger.setAttribute("aria-expanded", "true");
@@ -336,7 +336,7 @@ const MC_META_URLS = [
   "https://raw.githubusercontent.com/jamesrcode/project-red-data/main/stats.json",
   "https://cdn.jsdelivr.net/gh/jamesrcode/project-red-data@main/stats.json"
 ];
-const MC_META_CACHE_KEY = "vgc_mc_live_meta_v1";
+const MC_META_CACHE_KEY = "vgc_md_live_meta_v1";
 let mcMetaEntries = new Map();
 let mcMetaInfo = null;
 let mcMetaMatchedCount = 0;
@@ -373,7 +373,7 @@ function mcMetaParseSpread(raw) {
 function mcMetaSetIndex(payload) {
   if (!payload || typeof payload !== "object" ||
       !payload.pokemon || typeof payload.pokemon !== "object" ||
-      (payload.info?.regulation && payload.info.regulation !== "M-C")) return false;
+      payload.info?.regulation !== "M-D") return false;
   const entries = new Map();
   for (const [name, data] of Object.entries(payload.pokemon)) {
     if (!data || typeof data !== "object") continue;
@@ -413,11 +413,11 @@ async function mcMetaRefresh() {
       finally { clearTimeout(timeout); }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (!mcMetaSetIndex(data)) throw new Error("Invalid/mismatched M-C meta payload");
+      if (!mcMetaSetIndex(data)) throw new Error("Invalid/mismatched M-D meta payload");
       try { localStorage.setItem(MC_META_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), raw: data })); }
       catch (_) { /* Private/incognito may not persist the cache. */ }
       mcMetaRefreshNotes();
-      console.info(`Champions Reg M-C meta: ${mcMetaEntries.size} records, ${mcMetaMatchedCount} matched forms.`, mcMetaInfo);
+      console.info(`Champions Reg M-D meta: ${mcMetaEntries.size} records, ${mcMetaMatchedCount} matched forms.`, mcMetaInfo);
       // Do not overwrite user's already selected/built Pokémon or unsaved team.
       return true;
     } catch (error) { console.warn("Meta feed unavailable:", url, error); }
@@ -431,7 +431,7 @@ function mcMetaRefreshNotes() {
   if (!el) return;
   el.textContent = mcMetaEntries.size
     ? `Meta online: ${mcMetaMatchedCount} Pokémon/dạng · chọn lại hoặc bấm ↻ để áp dụng`
-    : "Chưa tải được meta mới; đang dùng bộ gợi ý có sẵn";
+    : "Reg M-D mới mở: build gợi ý (chưa có thống kê M-D đủ tin cậy)";
   el.title = mcMetaEntries.size
     ? "Dữ liệu trận đấu Pokémon Showdown. Không phải số liệu thi đấu trong game."
     : "Dữ liệu dự phòng dùng khi thiếu kết nối đến nguồn thống kê.";
@@ -620,7 +620,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Notify if the external dex is unreachable; never show fake base stats.
   const rosterReport = globalThis.CHAMPIONS_MC_ROSTER_REPORT;
   if (rosterReport && (rosterReport.missingSpecies.length || rosterReport.missingMegaStones.length)) {
-    console.warn("Pokédex M-C loaded partially:", rosterReport);
+    console.warn("Pokédex cũ loaded partially:", rosterReport);
     setTimeout(() => showToast(`Pokédex: ${rosterReport.selectableFormsLoaded}/${rosterReport.selectableFormsExpected} dạng có dữ liệu. Kiểm tra kết nối Showdown.`, "warn"), 1200);
   }
   loadTeamsFromStorage();
@@ -696,7 +696,39 @@ document.addEventListener("DOMContentLoaded", () => {
 // 8+ broken-image retries and visual blinking on every render.
 const VERIFIED_CHAMPIONS_SPRITES = Object.freeze({
   "raichu-megax": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/sprites/raichu-mega-x.png",
-  "raichu-megay": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/sprites/raichu-mega-y.png"
+  "raichu-megay": "https://raw.githubusercontent.com/KevinToodlepoot/pokemon-champions-sprites/main/sprites/raichu-mega-y.png",
+  "cobalion": "assets/regmd-sprites/cobalion.png",
+  "cryogonal": "assets/regmd-sprites/cryogonal.png",
+  "dondozo": "assets/regmd-sprites/dondozo.png",
+  "flamigo": "assets/regmd-sprites/flamigo.png",
+  "flygon": "assets/regmd-sprites/flygon.png",
+  "grafaiai": "assets/regmd-sprites/grafaiai.png",
+  "greninja-battle-bond": "assets/regmd-sprites/greninja-battle-bond.png",
+  "grumpig": "assets/regmd-sprites/grumpig.png",
+  "heatran-mega": "assets/regmd-sprites/heatran-mega.png",
+  "heatran": "assets/regmd-sprites/heatran.png",
+  "kecleon": "assets/regmd-sprites/kecleon.png",
+  "latias-mega": "assets/regmd-sprites/latias-mega.png",
+  "latias": "assets/regmd-sprites/latias.png",
+  "latios-mega": "assets/regmd-sprites/latios-mega.png",
+  "latios": "assets/regmd-sprites/latios.png",
+  "porygon-z": "assets/regmd-sprites/porygon-z.png",
+  "regice": "assets/regmd-sprites/regice.png",
+  "regidrago": "assets/regmd-sprites/regidrago.png",
+  "regieleki": "assets/regmd-sprites/regieleki.png",
+  "regigigas": "assets/regmd-sprites/regigigas.png",
+  "regirock": "assets/regmd-sprites/regirock.png",
+  "registeel": "assets/regmd-sprites/registeel.png",
+  "seviper": "assets/regmd-sprites/seviper.png",
+  "tatsugiri-droopy-mega": "assets/regmd-sprites/tatsugiri-droopy-mega.png",
+  "tatsugiri-droopy": "assets/regmd-sprites/tatsugiri-droopy.png",
+  "tatsugiri-mega": "assets/regmd-sprites/tatsugiri-mega.png",
+  "tatsugiri-stretchy-mega": "assets/regmd-sprites/tatsugiri-stretchy-mega.png",
+  "tatsugiri-stretchy": "assets/regmd-sprites/tatsugiri-stretchy.png",
+  "tatsugiri": "assets/regmd-sprites/tatsugiri.png",
+  "terrakion": "assets/regmd-sprites/terrakion.png",
+  "virizion": "assets/regmd-sprites/virizion.png",
+  "zangoose": "assets/regmd-sprites/zangoose.png"
 });
 
 // Sprite fallback: several verified image libraries before a neutral placeholder.
@@ -921,7 +953,7 @@ function setPickerFilter(tab) {
 }
 
 function updatePickerFilterButtons() {
-  ["all", "mega", "team"].forEach((t) => {
+  ["all", "mega", "team", "md"].forEach((t) => {
     const btn = document.getElementById(`picker-tab-${t}`);
     if (!btn) return;
     if (t === pickerFilterTab) {
@@ -948,6 +980,7 @@ function renderPokemonPickerGrid() {
       const data = POKEDEX_MC[species];
       if (pickerFilterTab === "mega" && !data.megas) return;
       if (pickerFilterTab === "team" && !teamSpeciesSet.has(species)) return;
+      if (pickerFilterTab === "md" && data.regulationAdded !== "M-D") return;
 
       entries.push({
         species,
@@ -961,7 +994,7 @@ function renderPokemonPickerGrid() {
         hasMega: Boolean(data.megas)
       });
 
-      if ((showMegaForms || pickerFilterTab === "mega" || query.includes("mega")) && data.megas) {
+      if ((showMegaForms || pickerFilterTab === "mega" || pickerFilterTab === "md" || query.includes("mega")) && data.megas) {
         Object.entries(data.megas).forEach(([stoneName, mObj]) => {
           entries.push({
             species,
@@ -1009,7 +1042,8 @@ function renderPokemonPickerGrid() {
           <div class="w-16 h-16 flex items-center justify-center mb-1">
             ${buildSpriteImgHtml(item, "w-14 h-14", "group-hover:scale-110 transition-transform")}
           </div>
-          ${POKEDEX_MC[item.species]?.outOfRegMC ? '<span class="text-[9px] text-amber-400">Ngoài M-C · tham khảo</span>' : ''}
+          ${POKEDEX_MC[item.species]?.outOfRegMC && POKEDEX_MC[item.species]?.regulationAdded !== 'M-D' ? '<span class="text-[9px] text-amber-400">Ngoài M-D · tham khảo</span>' : ''}
+          ${POKEDEX_MC[item.species]?.regulationAdded === 'M-D' ? '<span class="text-[9px] text-sky-300">M-D mới</span>' : ''}
           <div class="text-xs font-bold text-slate-100 group-hover:text-white truncate w-full" title="${escapeHtml(item.displayName)}">
             ${escapeHtml(item.displayName)}
           </div>
@@ -1091,7 +1125,7 @@ const I18N_DICT = {
     lblAbility: "Đặc tính (Ability)",
     lblPreset: "Preset SP nhanh (Max 66)",
     lblMoves: "Bộ chiêu thức (4 Moves)",
-    moveHint: "Chọn bộ 4 chiêu thi đấu chuẩn Reg M-C",
+    moveHint: "Chọn 4 chiêu cho Reg M-D (kiểm tra tính hợp lệ theo Pokémon)",
     btnClearSlot: "Đặt lại Slot",
     lblStatsTitle: "Chỉ số & Phân bổ Stat Points (SP)",
     lblStatsSub: "Tối đa 32 SP/chỉ số • Cố định 31 IVs (Lv.50)",
@@ -1113,7 +1147,7 @@ const I18N_DICT = {
     lblAbility: "Ability",
     lblPreset: "Quick SP Preset (Max 66)",
     lblMoves: "Moveset (4 Moves)",
-    moveHint: "Select 4 Reg M-C legal moves",
+    moveHint: "Select 4 moves for Regulation M-D",
     btnClearSlot: "Reset Slot",
     lblStatsTitle: "Stats & Stat Points (SP)",
     lblStatsSub: "Max 32 SP/stat • Fixed 31 IVs (Lv.50)",
@@ -1199,7 +1233,7 @@ function loadTeamsFromStorage() {
         const updatedItems = migrateSavedRegMcItems(teams);
         if (updatedItems) {
           saveTeamsToStorage();
-          showToast(`Đã cập nhật ${updatedItems} vật phẩm sang danh sách M-C. Hãy kiểm tra lại đội hình.`, "warn");
+          showToast(`Đã cập nhật ${updatedItems} vật phẩm sang danh sách M-D. Hãy kiểm tra lại đội hình.`, "warn");
         }
         return;
       }
@@ -1212,7 +1246,7 @@ function loadTeamsFromStorage() {
   teams = [
     {
       id: defaultId,
-      name: "Reg M-C Mega Garchomp-Z Balance",
+      name: "Demo Mega Garchomp-Z Balance",
       slots: cloneDeep(DEFAULT_SAMPLE_TEAM)
     }
   ];
@@ -1249,7 +1283,7 @@ function saveCurrentTeam() {
   const current = getCurrentTeam();
   if (!current) return;
   const input = document.getElementById("team-name-input");
-  const cleanName = (input?.value ?? current.name).trim() || "Untitled Reg M-C Team";
+  const cleanName = (input?.value ?? current.name).trim() || "Untitled Reg M-D Team";
   if (current.name !== cleanName) current.name = cleanName;
   try {
     localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(teams));
@@ -1294,8 +1328,8 @@ function getCurrentPokemon() {
 function populateStaticDropdowns() {
   const toOptions = (items) => items.map(it => `<option value="${it}">${it}</option>`).join("");
   const itemsHtml = `<option value="None">— Không có vật phẩm —</option>` +
-    `<optgroup label="Vật phẩm M-C (${REG_MC_HELD_ITEMS.length})">${toOptions(REG_MC_HELD_ITEMS)}</optgroup>` +
-    `<optgroup label="Mega Stone M-C (${REG_MC_MEGA_STONES.length})">${toOptions(REG_MC_MEGA_STONES)}</optgroup>`;
+    `<optgroup label="Vật phẩm M-D (${REG_MC_HELD_ITEMS.length})">${toOptions(REG_MC_HELD_ITEMS)}</optgroup>` +
+    `<optgroup label="Mega Stone M-D (${REG_MC_MEGA_STONES.length})">${toOptions(REG_MC_MEGA_STONES)}</optgroup>`;
   ["sel-item", "calc-p1-item", "calc-p2-item"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.innerHTML = itemsHtml;
@@ -1349,7 +1383,7 @@ function createNewTeam() {
   const newSlots = Array(6).fill(null);
   teams.push({
     id: newId,
-    name: `Team Reg M-C #${teams.length + 1}`,
+    name: `Team Reg M-D #${teams.length + 1}`,
     slots: newSlots
   });
   activeTeamId = newId;
@@ -1478,8 +1512,8 @@ function renderActiveSlotEditor() {
   if (speciesLabelEl) speciesLabelEl.textContent = mon.species;
   const buildNote = document.getElementById("builder-preset-note");
   if (buildNote) {
-    buildNote.textContent = mon.presetSource === "live" ? "Meta M-C · trận đấu Showdown"
-      : mon.presetSource === "smogon" ? "Meta Smogon 10/2026"
+    buildNote.textContent = mon.presetSource === "live" ? "Meta M-D · trận đấu Showdown"
+      : mon.presetSource === "smogon" ? "Build tham khảo M-C 10/2026"
       : mon.presetSource === "suggested" ? "Build gợi ý theo chỉ số" : "Build tùy chỉnh";
   }
 
@@ -2030,7 +2064,7 @@ function parseShowdownPasteToSlots(pasteText) {
     }
     const dex = POKEDEX_MC[resolved.species];
     const slotName = `Slot ${idx + 1} (${resolved.species})`;
-    if (header.item && !matchedItem) report.warnings.push(`${slotName}: Item "${header.item}" không có trong danh sách M-C → để trống Item.`);
+    if (header.item && !matchedItem) report.warnings.push(`${slotName}: Item "${header.item}" không có trong danh sách M-D → để trống Item.`);
     let chosenItem = item;
     let isMega = Boolean(dex.megas?.[chosenItem]);
     if (resolved.forcedMega) {
@@ -2339,7 +2373,12 @@ function getCalcSuggestedSet(species, isMega, megaStone) {
   // Apply 66 SP defensibly; do not present these as verified top usage builds.
   const stats = form ? form.base : dex.base;
   const defaultMoves = [...(dex.defaultMoves || ['Protect'])].slice(0, 4);
-  const special = stats.spa > stats.atk;
+  // If both attacking stats are equal, use the actual attacking move categories.
+  // Regieleki and Regidrago are special attackers despite equal base Atk/SpA.
+  const physicalMoveCount = defaultMoves.filter(m => MOVES_DB[m]?.cat === 'Physical').length;
+  const specialMoveCount = defaultMoves.filter(m => MOVES_DB[m]?.cat === 'Special').length;
+  const special = specialMoveCount === physicalMoveCount ? stats.spa > stats.atk
+    : (specialMoveCount > physicalMoveCount);
   const supportCount = defaultMoves.filter(m => MOVES_DB[m]?.cat === 'Status').length;
   const defensive = supportCount >= 2 && Math.max(stats.def, stats.spd) >= 100;
   const sp = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
@@ -2396,6 +2435,9 @@ function applyPopularCalcSet(side, species, isMega, megaStone) {
   st.commanderActive = false;
   st.commanderForm = 'Curly';
   st.flashFireBoost = false;
+  st.mdAbilityActive = false;
+  st.mdItemActive = false;
+  st.slowStartEnded = false;
   st.presetSource = preset.source;
   st.presetEdited = false;
   activeMoveDropdownId = null;
@@ -2444,7 +2486,7 @@ function updateCalcSide(side, key, value) {
     runDamageCalculation();
     return;
   }
-  if (key === 'commanderActive' || key === 'flashFireBoost') {
+  if (['commanderActive','flashFireBoost','mdAbilityActive','mdItemActive','slowStartEnded'].includes(key)) {
     st[key] = Boolean(value);
     renderCalcSideUI(side);
     runDamageCalculation();
@@ -2557,13 +2599,13 @@ function renderCalcSideUI(side) {
   if (presetLabel) {
     const kind = st.presetSource === 'live'
       ? 'Meta M-C · trận đấu Showdown (SP có thể ước tính)'
-      : st.presetSource === 'smogon' ? 'Meta Smogon · 10/2026, 1760+'
+      : st.presetSource === 'smogon' ? 'Build tham khảo M-C · Smogon 10/2026'
       : 'Build gợi ý · chưa đủ thống kê';
     presetLabel.textContent = kind + (st.presetEdited ? ' · đã chỉnh tay' : '');
     presetLabel.title = st.presetSource === 'live'
       ? 'Dữ liệu trận đấu cộng đồng (Item/chiêu theo tần suất, SP có thể ước tính). Không đảm bảo 4 chiêu thuộc cùng một đội hình.'
       : st.presetSource === 'smogon'
-      ? 'Dữ liệu Smogon tháng 10/2026. Các lựa chọn phổ biến riêng lẻ không đảm bảo là cùng một bộ.'
+      ? 'Dữ liệu M-C tháng 10/2026 chỉ để tham khảo: chưa phải thống kê M-D.'
       : 'Dựa trên chỉ số/chiêu mặc định; không phải bộ phổ biến có đủ bằng chứng.';
   }
 
@@ -2597,11 +2639,30 @@ function renderCalcSideUI(side) {
   }
   const flashBox = document.getElementById(`calc-${side}-flash-fire-control`);
   if (flashBox) {
-    flashBox.classList.toggle('hidden', st.ability !== 'Flash Fire' && form.ability !== 'Flash Fire');
+    flashBox.classList.toggle('hidden', st.ability !== 'Flash Fire' && form.ability !== 'Flash Fire' && st.species !== 'Heatran');
     flashBox.querySelector('input').checked = Boolean(st.flashFireBoost);
   }
+  const mdAbility = form.isMegaActive && form.ability ? form.ability : st.ability;
+  const abilityContext = {
+    'Battle Bond': 'Battle Bond: đã hạ 1 Pokémon (+1 Atk/SpA/Spe)',
+    'Special Order': 'Special Order: đã vào sân (+1 SpA)',
+    'Water Compaction': 'Water Compaction: đã trúng Water (+2 Def)',
+    'Slow Start': 'Slow Start: đã qua 5 lượt (hết giảm Attack/Spe)'
+  };
+  const abilityBox = document.getElementById(`calc-${side}-md-ability-control`);
+  if (abilityBox) {
+    abilityBox.classList.toggle('hidden', !abilityContext[mdAbility]);
+    abilityBox.querySelector('[data-md-ability-label]').textContent = abilityContext[mdAbility] || '';
+    abilityBox.querySelector('input').checked = mdAbility === 'Slow Start' ? Boolean(st.slowStartEnded) : Boolean(st.mdAbilityActive);
+    abilityBox.querySelector('input').setAttribute('onchange', `updateCalcSide('${side}', '${mdAbility === 'Slow Start' ? 'slowStartEnded' : 'mdAbilityActive'}', this.checked)`);
+  }
+  const itemBox = document.getElementById(`calc-${side}-md-item-control`);
+  if (itemBox) {
+    itemBox.classList.toggle('hidden', st.item !== 'Weakness Policy');
+    itemBox.querySelector('input').checked = Boolean(st.mdItemActive);
+  }
   const legalNote = document.getElementById(`calc-${side}-legality-note`);
-  if (legalNote) legalNote.classList.toggle('hidden', !dexData.outOfRegMC);
+  if (legalNote) legalNote.classList.toggle('hidden', !dexData.outOfRegMC || dexData.regulationAdded === 'M-D');
   document.getElementById(`calc-${side}-nature`).value = st.nature;
   document.getElementById(`calc-${side}-status`).value = st.status;
 
@@ -2887,6 +2948,13 @@ function describeCalcItemEffect(item, role, result, pokemon, move) {
   if (pokemon.ability === "Klutz") return `${item}: chưa phát huy hiệu ứng vì Pokémon có Klutz`;
   if (REG_MC_MEGA_STONES.includes(item)) return `${item}: dùng để Mega Evolution (thay đổi chỉ số/dạng), không cộng damage trực tiếp`;
   if (role === "atk") {
+    if (item === 'Choice Band') return 'Choice Band: Attack ×1.5; khóa chiêu sau khi sử dụng';
+    if (item === 'Choice Specs') return 'Choice Specs: Sp. Atk ×1.5; khóa chiêu sau khi sử dụng';
+    if (item === 'Weakness Policy') return 'Weakness Policy: +2 Atk/SpA sau đòn siêu hiệu quả; dùng ô kích hoạt để tính';
+    if (item === 'Toxic Orb') return 'Toxic Orb: gây Poison sau lượt; chọn Status Poisoned để tính Guts/Toxic Boost';
+    if (item === 'Flame Orb') return 'Flame Orb: gây Burn sau lượt; chọn Status Burned để tính Guts/Facade';
+    if (item === 'Adrenaline Orb') return 'Adrenaline Orb: +1 Speed sau Intimidate; không tăng damage trực tiếp';
+    if (item === 'Mirror Herb') return 'Mirror Herb: sao chép bậc chỉ số của đối thủ; điền chỉ số Stage thủ công';
     if (item === "Choice Scarf") return "Choice Scarf: tăng Speed 50%, không tăng damage";
     if (item === "Normal Gem" && move && MOVES_DB[move.name]?.type !== "Normal") return "Normal Gem: chỉ kích hoạt với chiêu Normal";
     if (item === "Metronome") return `Metronome: đang tính lần dùng liên tiếp thứ ${Math.max(1, Math.min(6, pokemon.metronomeCount || 1))}`;
@@ -2897,6 +2965,7 @@ function describeCalcItemEffect(item, role, result, pokemon, move) {
     if (item === "Big Root") return "Big Root: tăng HP hồi từ chiêu hút máu, không tăng damage";
   }
   if (role === "def") {
+    if (item === 'Assault Vest') return 'Assault Vest: Sp. Def ×1.5; không thể chọn chiêu Status trong trận';
     if (item === "Focus Sash") return "Focus Sash: khi đầy HP, sống sót với 1 HP sau đòn chí tử; đã xét trong kết luận KO";
     if (item === "Focus Band") return "Focus Band: mỗi đòn chí tử có 10% cơ hội sống sót với 1 HP; đã tính xác suất ngẫu nhiên khi kết luận KO";
     if (item === "Leftovers") return "Leftovers: hồi 1/16 HP tối đa cuối lượt; đã xét khi tính xác suất 2HKO/3HKO";
@@ -2960,7 +3029,7 @@ function computeSingleMoveDamage(atkSideKey, defSideKey, moveObj, options = {}) 
     const orderBonus = { Curly: 'Attack', Droopy: 'Defense', Stretchy: 'Speed' }[atk.commanderForm || 'Curly'];
     itemNotes.push(`Order Up: sau khi trúng, Dondozo +1 ${orderBonus}; lượt hiện tại chưa cộng thêm +1 này`);
   }
-  if (attackAbility === 'Flash Fire' && atk.flashFireBoost && effType === 'Fire') {
+  if ((attackAbility === 'Flash Fire' || (atk.species === 'Heatran' && atkForm.isMegaActive)) && atk.flashFireBoost && effType === 'Fire') {
     bpModifiers.push(1.5);
     itemNotes.push('Flash Fire đã kích hoạt: chiêu Fire ×1.5 BP');
   }
@@ -2985,6 +3054,19 @@ function computeSingleMoveDamage(atkSideKey, defSideKey, moveObj, options = {}) 
   if (moveObj.name === "Acrobatics" && (!atk.item || atk.item === "None")) bp *= 2;
   if (moveObj.name === "Expanding Force" && terrain === "Psychic" && attackerGrounded) {
     bpModifiers.push(1.5);
+  }
+  if (attackAbility === 'Toxic Boost' && isPhys && atk.status === 'Poisoned') {
+    // Pokémon Champions 1.3.0 wording: physical moves DOUBLE in power.
+    bpModifiers.push(2);
+    itemNotes.push('Toxic Boost: chiêu Physical ×2 khi bị Poison');
+  }
+  if (attackAbility === 'Transistor' && effType === 'Electric') {
+    bpModifiers.push(1.3);
+    itemNotes.push('Transistor: chiêu Electric ×1.3');
+  }
+  if (attackAbility === "Dragon's Maw" && effType === 'Dragon') {
+    bpModifiers.push(1.5);
+    itemNotes.push("Dragon's Maw: chiêu Dragon ×1.5");
   }
   if (attackAbility === "Tough Claws" && moveMeta.contact) bpModifiers.push(1.3);
   if (attackAbility === "Sharpness" && moveMeta.slicing) bpModifiers.push(1.5);
@@ -3043,22 +3125,43 @@ function computeSingleMoveDamage(atkSideKey, defSideKey, moveObj, options = {}) 
   let atkStage = (defensiveAbility === 'Unaware' ? 0 : (atk.stages[atkStatKey] || 0) +
     (atk.species === 'Dondozo' && atk.commanderActive ? 2 : 0)) +
     (isBodyPress ? getCalcSeedBoost(atk, "def", terrain, attackerGrounded) : 0);
+  if (isBodyPress && attackAbility === 'Water Compaction' && atk.mdAbilityActive) atkStage += 2;
   if (isBodyPress && getCalcSeedBoost(atk, "def", terrain, attackerGrounded)) {
     itemNotes.push(`${atkItem}: +1 Defense → tăng sức mạnh Body Press`);
   }
   let defStage = (attackAbility === 'Unaware' ? 0 : (def.stages[defStatKey] || 0) +
     (def.species === 'Dondozo' && def.commanderActive ? 2 : 0)) +
     getCalcSeedBoost(def, defStatKey, terrain, defenderGrounded);
+  if (defStatKey === 'def' && defensiveAbility === 'Water Compaction' && def.mdAbilityActive) {
+    defStage += 2;
+    itemNotes.push('Water Compaction đã kích hoạt: +2 Defense (sau khi trúng Water trước đó)');
+  }
   if (getCalcSeedBoost(def, defStatKey, terrain, defenderGrounded)) {
     itemNotes.push(`${defItem}: kích hoạt trên ${terrain} Terrain → +1 ${STAT_LABELS[defStatKey]}`);
   }
-  if (moveObj.crit) {
+  if (atk.mdAbilityActive && attackAbility === 'Battle Bond' && ['atk','spa'].includes(atkStatKey)) {
+    atkStage += 1;
+    itemNotes.push('Battle Bond đã kích hoạt: +1 Attack/Sp. Atk/Speed sau KO (1 lần/trận)');
+  }
+  if (atk.mdAbilityActive && attackAbility === 'Special Order' && atkStatKey === 'spa') {
+    atkStage += 1;
+    itemNotes.push('Special Order: +1 Sp. Atk sau khi vào sân');
+  }
+  if (atk.mdItemActive && atkItem === 'Weakness Policy' && ['atk','spa'].includes(atkStatKey)) {
+    atkStage += 2;
+    itemNotes.push('Weakness Policy đã kích hoạt: +2 Attack/Sp. Atk (chỉ sau đòn siêu hiệu quả)');
+  }
+  if (moveObj.crit || MOVES_DB[moveObj.name]?.alwaysCrit) {
     atkStage = Math.max(0, atkStage);
     defStage = Math.min(0, defStage);
   }
   let A = Math.floor(rawA * getStageMultiplier(atkStage));
   let D = Math.floor(rawD * getStageMultiplier(defStage));
 
+  if (attackAbility === "Slow Start" && !atk.slowStartEnded && isPhys && !isBodyPress) {
+    A = Math.floor(A * 0.5);
+    itemNotes.push("Slow Start: Attack ×0.5 trong 5 lượt đầu");
+  }
   if (isPhys && atkItem === "Choice Band") A = Math.floor(A * 1.5);
   if (!isPhys && atkItem === "Choice Specs") A = Math.floor(A * 1.5);
   if (atkItem === "Light Ball" && atk.species === "Pikachu" && !isBodyPress) {
@@ -3071,6 +3174,10 @@ function computeSingleMoveDamage(atkSideKey, defSideKey, moveObj, options = {}) 
   if (!isPhys && attackAbility === "Solar Power" && weather === "Sun") A = Math.floor(A * 1.5);
   if (["Fire", "Ice"].includes(effType) && defensiveAbility === "Thick Fat") A = Math.floor(A * 0.5);
 
+  if (!isPhys && defItem === "Assault Vest") {
+    D = Math.floor(D * 1.5);
+    itemNotes.push("Assault Vest: Sp. Def ×1.5, không thể sử dụng chiêu Status");
+  }
   if (weather === "Sand" && defForm.types.includes("Rock") && !isPhys) D = Math.floor(D * 1.5);
   if (weather === "Snow" && defForm.types.includes("Ice") && isPhys) D = Math.floor(D * 1.5);
   if (isPhys && defensiveAbility === "Fur Coat") D *= 2;
@@ -3088,7 +3195,7 @@ function computeSingleMoveDamage(atkSideKey, defSideKey, moveObj, options = {}) 
     if (effType === "Water") baseDamage = roundHalfDown(baseDamage * 1.5);
     if (effType === "Fire") baseDamage = roundHalfDown(baseDamage * 0.5);
   }
-  if (moveObj.crit) baseDamage = roundHalfDown(baseDamage * 1.5);
+  if (moveObj.crit || MOVES_DB[moveObj.name]?.alwaysCrit) baseDamage = roundHalfDown(baseDamage * 1.5);
 
   const stabMult = atkForm.types.includes(effType)
     ? (attackAbility === "Adaptability" ? 2 : 1.5) : 1;
@@ -3108,7 +3215,7 @@ function computeSingleMoveDamage(atkSideKey, defSideKey, moveObj, options = {}) 
   const reflectOn = document.getElementById(`side-${defSideKey}-reflect`)?.checked;
   const lsOn = document.getElementById(`side-${defSideKey}-lightscreen`)?.checked;
   const veilOn = document.getElementById(`side-${defSideKey}-auroraveil`)?.checked;
-  if (!moveObj.crit && attackAbility !== "Infiltrator" &&
+  if (!moveObj.crit && !MOVES_DB[moveObj.name]?.alwaysCrit && attackAbility !== "Infiltrator" &&
       ((isPhys && (reflectOn || veilOn)) || (!isPhys && (lsOn || veilOn)))) {
     finalMods.push(calcState.field.isDoubles ? 2732 / 4096 : 0.5);
   }
@@ -3974,7 +4081,7 @@ async function analyzeTeamImageWithAI() {
   aiScanBusy = true;
   renderAiImageGallery();
 
-  const promptText = `Read ALL ${imagesForRequest.length} supplied VGC Regulation M-C screenshots together as evidence for ONE Pokémon team, and transcribe up to 6 UNIQUE Pokémon into Showdown-style plain text. Some screenshots may show the same Pokémon or different parts of its build: merge those details by species/form and item instead of duplicating Pokémon. Use the clearest close-up for unreadable text. Never invent a value that is not visible in any screenshot. Output only Pokémon blocks separated by blank lines, no Markdown:
+  const promptText = `Read ALL ${imagesForRequest.length} supplied VGC Regulation M-D screenshots together as evidence for ONE Pokémon team, and transcribe up to 6 UNIQUE Pokémon into Showdown-style plain text. Some screenshots may show the same Pokémon or different parts of its build: merge those details by species/form and item instead of duplicating Pokémon. Use the clearest close-up for unreadable text. Never invent a value that is not visible in any screenshot. Output only Pokémon blocks separated by blank lines, no Markdown:
 Species @ Item
 Ability: <Ability>
 Level: 50

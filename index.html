@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VGC Tactics Studio — Champions Regulation M-C</title>
+  <title>VGC Tactics Studio — Champions Regulation M-D</title>
   <link rel="icon" type="image/svg+xml" href="assets/vgc-logo.svg" />
   <meta name="theme-color" content="#060911" id="app-theme-color" />
   <script>
@@ -38,7 +38,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=34" />
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
 
@@ -53,7 +53,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white">VGC Tactics Studio</h1>
-            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Champions · Reg M-C</span>
+            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Champions · Reg M-D</span>
           </div>
         </div>
       </div>
@@ -140,7 +140,8 @@
         </div>
       </div>
 
-      <div id="mc-meta-source" class="text-[11px] text-slate-500 -mt-3" aria-live="polite">Đang kiểm tra dữ liệu build Regulation M-C…</div>
+      <div id="mc-meta-source" class="text-[11px] text-slate-500 -mt-3" aria-live="polite">Regulation M-D: đang kiểm tra dữ liệu build…</div>
+      <p class="text-[11px] text-sky-300/80 -mt-2">Reg M-D từ 02/12/2026 · Pokémon/Item mới đã hỗ trợ. Build M-D mới là gợi ý, chưa có thống kê sử dụng đủ tin cậy.</p>
       <!-- 6-Slot Team Ribbon -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="team-slots-ribbon">
       </div>
@@ -253,7 +254,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="builder-preset-note" class="text-[11px] text-sky-400/90">Build gợi ý</span>
-            <button type="button" onclick="restorePopularBuilderSet()" class="px-2.5 py-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-300 text-xs font-semibold hover:bg-sky-500/20">↻ Build phổ biến</button>
+            <button type="button" onclick="restorePopularBuilderSet()" class="px-2.5 py-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-300 text-xs font-semibold hover:bg-sky-500/20">↻ Build gợi ý</button>
           </div>
           <!-- Nature Selector & Reset SP -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
@@ -371,7 +372,7 @@
 
           <div class="flex items-center justify-between gap-2 text-[10px] -mt-1">
             <span id="calc-p1-preset-note" class="text-sky-300/90 truncate" title="Nguồn build"></span>
-            <button type="button" onclick="applyPopularCalcSet('p1')" title="Nạp lại build mẫu cho Pokémon đang chọn" class="shrink-0 px-2 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 font-semibold">↻ Build phổ biến</button>
+            <button type="button" onclick="applyPopularCalcSet('p1')" title="Nạp lại build mẫu cho Pokémon đang chọn" class="shrink-0 px-2 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 font-semibold">↻ Build gợi ý</button>
           </div>
 
           <!-- Item, Ability, Nature, Status -->
@@ -422,7 +423,19 @@
           <div id="calc-p1-flash-fire-control" class="hidden calc-context-control">
             <label class="flex items-center gap-2"><input type="checkbox" onchange="updateCalcSide('p1', 'flashFireBoost', this.checked)" /> Flash Fire đã kích hoạt (+50% sức mạnh chiêu Fire)</label>
           </div>
-          <p id="calc-p1-legality-note" class="hidden text-[11px] text-amber-400">Heatran: dữ liệu để tham khảo, chưa xác nhận hợp lệ Regulation M-C.</p>
+          <div id="calc-p1-md-ability-control" class="hidden calc-context-control">
+            <label class="flex items-center gap-2 cursor-pointer text-xs">
+              <input type="checkbox" aria-label="Kích hoạt trạng thái Ability M-D" />
+              <span data-md-ability-label>Ability M-D đã kích hoạt</span>
+            </label>
+          </div>
+          <div id="calc-p1-md-item-control" class="hidden calc-context-control">
+            <label class="flex items-center gap-2 cursor-pointer text-xs">
+              <input type="checkbox" onchange="updateCalcSide('p1', 'mdItemActive', this.checked)" />
+              <span>Weakness Policy đã kích hoạt (+2 Atk/SpA)</span>
+            </label>
+          </div>
+          <p id="calc-p1-legality-note" class="hidden text-[11px] text-amber-400">Pokémon này không nằm trong Regulation M-D.</p>
           <div id="calc-p1-metronome-control" class="hidden flex items-center justify-between gap-2 text-[11px] text-amber-300 bg-slate-900/70 border border-amber-500/20 rounded-lg p-2">
             <label for="calc-p1-metronome-count">Metronome · lần dùng chiêu liên tiếp</label>
             <select id="calc-p1-metronome-count" onchange="updateCalcSide('p1', 'metronomeCount', this.value)" class="rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-white">
@@ -568,7 +581,7 @@
 
           <div class="flex items-center justify-between gap-2 text-[10px] -mt-1">
             <span id="calc-p2-preset-note" class="text-sky-300/90 truncate" title="Nguồn build"></span>
-            <button type="button" onclick="applyPopularCalcSet('p2')" title="Nạp lại build mẫu cho Pokémon đang chọn" class="shrink-0 px-2 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 font-semibold">↻ Build phổ biến</button>
+            <button type="button" onclick="applyPopularCalcSet('p2')" title="Nạp lại build mẫu cho Pokémon đang chọn" class="shrink-0 px-2 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 font-semibold">↻ Build gợi ý</button>
           </div>
 
           <!-- Item, Ability, Nature, Status -->
@@ -619,7 +632,19 @@
           <div id="calc-p2-flash-fire-control" class="hidden calc-context-control">
             <label class="flex items-center gap-2"><input type="checkbox" onchange="updateCalcSide('p2', 'flashFireBoost', this.checked)" /> Flash Fire đã kích hoạt (+50% sức mạnh chiêu Fire)</label>
           </div>
-          <p id="calc-p2-legality-note" class="hidden text-[11px] text-amber-400">Heatran: dữ liệu để tham khảo, chưa xác nhận hợp lệ Regulation M-C.</p>
+          <div id="calc-p2-md-ability-control" class="hidden calc-context-control">
+            <label class="flex items-center gap-2 cursor-pointer text-xs">
+              <input type="checkbox" aria-label="Kích hoạt trạng thái Ability M-D" />
+              <span data-md-ability-label>Ability M-D đã kích hoạt</span>
+            </label>
+          </div>
+          <div id="calc-p2-md-item-control" class="hidden calc-context-control">
+            <label class="flex items-center gap-2 cursor-pointer text-xs">
+              <input type="checkbox" onchange="updateCalcSide('p2', 'mdItemActive', this.checked)" />
+              <span>Weakness Policy đã kích hoạt (+2 Atk/SpA)</span>
+            </label>
+          </div>
+          <p id="calc-p2-legality-note" class="hidden text-[11px] text-amber-400">Pokémon này không được xác nhận hợp lệ trong Regulation M-D.</p>
           <div id="calc-p2-metronome-control" class="hidden flex items-center justify-between gap-2 text-[11px] text-amber-300 bg-slate-900/70 border border-amber-500/20 rounded-lg p-2">
             <label for="calc-p2-metronome-count">Metronome · lần dùng chiêu liên tiếp</label>
             <select id="calc-p2-metronome-count" onchange="updateCalcSide('p2', 'metronomeCount', this.value)" class="rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-white">
@@ -783,6 +808,7 @@
             <button type="button" onclick="setPickerFilter('mega')" id="picker-tab-mega" class="px-3 py-1 rounded-full font-bold bg-slate-800 text-slate-300 hover:text-white transition">
               🧬 Có Mega / Mega Z
             </button>
+            <button type="button" onclick="setPickerFilter('md')" id="picker-tab-md" class="px-3 py-1 rounded-full font-bold bg-slate-800 text-sky-300 hover:text-white transition">M-D mới</button>
             <button type="button" onclick="setPickerFilter('team')" id="picker-tab-team" class="px-3 py-1 rounded-full font-bold bg-slate-800 text-slate-300 hover:text-white transition">
               ⭐ Trong Team hiện tại
             </button>
@@ -807,7 +833,7 @@
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
           <h3 id="modal-title" class="text-base sm:text-lg font-extrabold text-white">Xuất Team Showdown</h3>
-          <p id="modal-subtitle" class="text-xs text-slate-400">Định dạng chuẩn Pokémon Champions Regulation M-C</p>
+          <p id="modal-subtitle" class="text-xs text-slate-400">Định dạng Pokémon Champions Regulation M-D</p>
         </div>
         <button onclick="closePasteModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
       </div>
@@ -841,9 +867,10 @@
   <script src="https://play.pokemonshowdown.com/data/pokedex.js"></script>
   <script>window.BattlePokedex = window.BattlePokedex || window.exports.BattlePokedex || {};</script>
   <script src="https://play.pokemonshowdown.com/data/moves.js"></script>
-  <script src="data.js?v=32"></script>
+  <script src="data.js?v=34"></script>
   <script src="champions-roster.js?v=18"></script>
   <script src="champions-bulbapedia.js?v=18"></script>
-  <script src="app.js?v=33"></script>
+  <script src="champions-regmd.js?v=34"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>
